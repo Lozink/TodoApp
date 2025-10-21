@@ -1,10 +1,9 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClientProvider } from '@tanstack/react-query'
 
 import '../styles/App.css'
-import TodoList from '../components/TodoList.tsx'
+import TodoList from '../components/TodoList'
+import { queryClient } from '../main'
 
-
-const queryClient = new QueryClient();
 
 function App() {
   return (
@@ -14,4 +13,4 @@ function App() {
   )
 }
 
-export default App
+export default App;

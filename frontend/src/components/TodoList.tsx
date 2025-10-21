@@ -1,43 +1,34 @@
-import { useQueryClient } from '@tanstack/react-query';
+import type { Todo } from '../main'; 
+import TodoForm from './TodoForm';
+import TodoItem from './TodoItem';
+import useTodos from '../hooks/useTodos';
+import usePostTodos from '../hooks/usePostTodo';
+import usePatchTodos from '../hooks/usePatchTodo';
+import useDeleteTodos from '../hooks/useDeleteTodo';
 
-import TodoForm from './TodoForm'
-import TodoItem from "./TodoItem"
-import { useTodos, usePostTodo, usePatchTodo, useDeleteTodo } from '../hooks/useTodos'
-
-
-interface Todo {
-    id: number,
-    text: string,
-    completed: boolean,
-};
 
 function TodoList() {
-    const queryClient = useQueryClient();
-
-    const { data, error, isSuccess, isPending, isError } = useTodos();
-
-    const postTodoMutation = usePostTodo();
-    const patchTodoMutation = usePatchTodo();
-    const deleteTodoMutation = useDeleteTodo();
+    const query = useTodos();
+    const postTodoMutation = usePostTodos();
+    const patchTodoMutation = usePatchTodos();
+    const deleteTodoMutation = useDeleteTodos();
 
     const onAddTodo = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        postTodoMutation.mutate({text: event.currentTarget.value});
-        return postTodoMutation.isSuccess && queryClient.invalidateQueries({queryKey: ['todos']});
+        postTodoMutation.mutate({text: (event.currentTarget.elements[0] as HTMLFormElement).value});
     };
 
     const onCheckTodo = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const todo = data.find((todo: Todo) => todo.id=Number(event.currentTarget.value));
+        const todo = query.data.find((todo: Todo) => todo.id=Number(event.currentTarget.value));
         todo.completed = !todo.completed;
         patchTodoMutation.mutate({id: todo.id, text: todo.text, completed: todo.completed})
     };
 
     const onDeleteTodo = (event: React.MouseEvent<HTMLButtonElement>) => {
         deleteTodoMutation.mutate({id: Number(event.currentTarget.value)});
-        return deleteTodoMutation.isSuccess && queryClient.invalidateQueries({queryKey: ['todos']});
     };
 
-    const listItems = data.map((todo: Todo) =>
+    const listItems = query.data?.map((todo: Todo) =>
         <li key={todo.id}>
             <TodoItem id={todo.id} text={todo.text} completed={todo.completed} onChange={onCheckTodo} onClick={onDeleteTodo}/>
         </li>
@@ -46,14 +37,14 @@ function TodoList() {
     return (
         <>
             <h1>My todos</h1>
-            {isSuccess && <h2>{data.filter((todo: Todo) => todo.completed == true).length}/{data.length} completed</h2>}
+            {query.isSuccess && <h2>{query.data.filter((todo: Todo) => todo.completed == true).length}/{query.data.length} completed</h2>}
             <TodoForm onSubmit={onAddTodo}/>
             <div>
-                {isPending && <span>Loading...</span>}
+                {query.isPending && <span>Loading...</span>}
 
-                {isError && <span>Error: {error.message}</span>}
+                {query.isError && <span>Error: {query.error.message}</span>}
 
-                {isSuccess && (
+                {query.isSuccess && (
                     <>
                         {listItems.length == 0 ? (
                             <p>No todos yet.</p>

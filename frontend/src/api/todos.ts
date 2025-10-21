@@ -1,10 +1,11 @@
-const API_URL = "http://localhost:3001";
+import { API_URL } from "../main";
 
-interface createTodoVariables {
+
+interface postTodoVariables {
     text: string
 }
 
-interface updateTodoVariables {
+interface patchTodoVariables {
   id: number;
   text: string;
   completed: boolean;
@@ -16,7 +17,7 @@ interface deleteTodoVariables {
 
 export async function getTodos() {
     try {
-        const response = await fetch(`${API_URL}/todos/`, {
+        const response = await fetch(`${API_URL}/todos`, {
         method: 'GET'
         });
         if (!response.ok) {
@@ -28,7 +29,7 @@ export async function getTodos() {
     };
 }
 
-export async function postTodo({text}: createTodoVariables) {
+export async function postTodo({text}: postTodoVariables) {
     const postTodo = {
         text: text,
     };
@@ -49,7 +50,7 @@ export async function postTodo({text}: createTodoVariables) {
     }
 }
 
-export async function patchTodo({id, text, completed}: updateTodoVariables) {
+export async function patchTodo({id, text, completed}: patchTodoVariables) {
     const patchTodo = {
         text: text,
         completed: completed
