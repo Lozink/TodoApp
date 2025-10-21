@@ -19,13 +19,13 @@ function TodoList() {
     };
 
     const onCheckTodo = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const todo = query.data.find((todo: Todo) => todo.id=Number(event.currentTarget.value));
+        const todo = query.data.find((todo: Todo) => todo.id == event.currentTarget.value);
         todo.completed = !todo.completed;
-        patchTodoMutation.mutate({id: todo.id, text: todo.text, completed: todo.completed})
+        patchTodoMutation.mutate({id: todo.id, text: todo.text, completed: todo.completed});
     };
 
     const onDeleteTodo = (event: React.MouseEvent<HTMLButtonElement>) => {
-        deleteTodoMutation.mutate({id: Number(event.currentTarget.value)});
+        deleteTodoMutation.mutate({id: event.currentTarget.value});
     };
 
     const listItems = query.data?.map((todo: Todo) =>
@@ -59,4 +59,4 @@ function TodoList() {
     )
 }
 
-export default TodoList
+export default TodoList;

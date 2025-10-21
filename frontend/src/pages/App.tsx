@@ -1,8 +1,8 @@
-import { QueryClientProvider } from '@tanstack/react-query'
+import { QueryClientProvider } from '@tanstack/react-query';
 
-import '../styles/App.css'
-import TodoList from '../components/TodoList'
-import { queryClient } from '../main'
+import '../styles/App.css';
+import TodoList from '../components/TodoList';
+import { queryClient } from '../main';
 
 
 function App() {

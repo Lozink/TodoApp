@@ -1,5 +1,6 @@
-import { useQuery } from '@tanstack/react-query'
-import { getTodos } from '../api/todos'
+import { useQuery } from '@tanstack/react-query';
+
+import { getTodos } from '../api/todos';
 
 
 function useTodos() {

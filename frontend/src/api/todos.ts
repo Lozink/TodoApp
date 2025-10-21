@@ -2,30 +2,30 @@ import { API_URL } from "../main";
 
 
 interface postTodoVariables {
-    text: string
-}
+    text: string,
+};
 
 interface patchTodoVariables {
-  id: number;
-  text: string;
-  completed: boolean;
-}
+  id: string,
+  text: string,
+  completed: boolean,
+};
 
 interface deleteTodoVariables {
-    id: number
-}
+    id: string,
+};
 
 export async function getTodos() {
     try {
         const response = await fetch(`${API_URL}/todos`, {
-        method: 'GET'
+            method: 'GET',
         });
         if (!response.ok) {
             throw Error;
-        } 
+        }
         return await response.json();
     } catch(error) {
-        console.log(error)
+        console.log(error);
     };
 }
 
@@ -46,17 +46,17 @@ export async function postTodo({text}: postTodoVariables) {
         } 
         return await response.json();
     } catch(error) {
-        console.log(error)
+        console.log(error);
     }
 }
 
 export async function patchTodo({id, text, completed}: patchTodoVariables) {
     const patchTodo = {
         text: text,
-        completed: completed
+        completed: completed,
     };
     try {
-        const response = await fetch(`${API_URL}/todos/?id=${id}`, {
+        const response = await fetch(`${API_URL}/todos/${id}`, {
             method: 'PATCH',
             headers: {
                 'Content-Type': 'Application/JSON',
@@ -68,20 +68,20 @@ export async function patchTodo({id, text, completed}: patchTodoVariables) {
         } 
         return await response.json();
     } catch(error) {
-        console.log(error)
+        console.log(error);
     }
 }
 
 export async function deleteTodo({id}: deleteTodoVariables) {
     try {
-        const response = await fetch(`${API_URL}/todos/?id=${id}`, {
-            method: 'DELETE'
+        const response = await fetch(`${API_URL}/todos/${id}`, {
+            method: 'DELETE',
         });
         if (!response.ok) {
             throw Error;
         } 
         return await response.json();
     } catch(error) {
-        console.log(error)
+        console.log(error);
     }
 }

@@ -8,15 +8,16 @@ import App from './pages/App.tsx';
 export const API_URL = "http://localhost:3001";
 
 export interface Todo {
-    id: number,
+    id: string,
     text: string,
     completed: boolean,
 };
 
 export const queryClient = new QueryClient();
 
-createRoot(document.getElementById('root')!).render(
+const root = createRoot(document.getElementById('root')!);
+root.render(
   <StrictMode>
     <App />
-  </StrictMode>,
-)
+  </StrictMode>
+);

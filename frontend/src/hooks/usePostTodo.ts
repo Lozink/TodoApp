@@ -8,17 +8,17 @@ function usePostTodo() {
     return useMutation({
         mutationFn: postTodo,
         onMutate: async (postTodo) => {
-            await queryClient.cancelQueries({ queryKey: ['todos'] })
-            const previousTodos: Todo[] | undefined = queryClient.getQueryData(['todos'])
-            const newTodo: Todo | undefined = previousTodos && {id: previousTodos.length + 1, text: postTodo.text, completed: false}
-            queryClient.setQueryData(['todos'], (old: Todo[]) => [...old, newTodo])
-            return { previousTodos }
+            await queryClient.cancelQueries({ queryKey: ['todos'] });
+            const previousTodos: Todo[] | undefined = queryClient.getQueryData(['todos']);
+            const newTodo: Todo | undefined = previousTodos && {id: String(Date.now()), text: postTodo.text, completed: false};
+            queryClient.setQueryData(['todos'], (old: Todo[]) => [...old, newTodo]);
+            return { previousTodos };
         },
         onError: (_err, _newTodo, context) => {
-            queryClient.setQueryData(['todos'], context?.previousTodos)
+            queryClient.setQueryData(['todos'], context?.previousTodos);
         },
         onSettled: () => {
-            queryClient.invalidateQueries({ queryKey: ['todos'] })
+            queryClient.invalidateQueries({ queryKey: ['todos'] });
         }
     })
 }

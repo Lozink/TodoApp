@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 
+
 function TodoItem({onSubmit}: {onSubmit: React.FormEventHandler<HTMLFormElement>}) {
     const [todoText, setTodoText] = useState('');
 
     const onChange = function(event: React.ChangeEvent<HTMLInputElement>) {
         setTodoText(event.target.value);
-    }
+    };
 
     return (
         <>
@@ -18,4 +19,4 @@ function TodoItem({onSubmit}: {onSubmit: React.FormEventHandler<HTMLFormElement>
     )
 }
 
-export default TodoItem
+export default TodoItem;
